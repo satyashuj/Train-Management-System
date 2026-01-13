@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seat Booking</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    margin:0;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:#fff;
+    width:380px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 20px 45px rgba(0,0,0,.4);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.info{
+    margin:10px 0;
+    font-size:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.msg{
+    margin-top:15px;
+    text-align:center;
+    font-weight:600;
+}
+
+.success{color:#16a34a;}
+.error{color:#dc2626;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎫 Seat Booking</h2>
+
+    <div class="info"><b>Train:</b> <span id="trainName"></span></div>
+    <div class="info"><b>Available Seats:</b> <span id="availableSeats"></span></div>
+
+    <input type="number" id="seatCount" placeholder="Enter seats to book">
+
+    <button onclick="confirmBooking()">Confirm Booking</button>
+
+    <div id="msg" class="msg"></div>
+</div>
+
+<script>
+// 🔐 LOGIN CHECK
+if(localStorage.getItem("userLogin")!=="true"){
+    window.location="index.html";
+}
+
+let trains = JSON.parse(localStorage.getItem("trains")) || [];
+let index = localStorage.getItem("selectedTrain");
+let msg = document.getElementById("msg");
+
+if(index === null){
+    window.location="dashboard.html";
+}
+
+document.getElementById("trainName").innerText = trains[index].name;
+document.getElementById("availableSeats").innerText = trains[index].available;
+
+function confirmBooking(){
+    let count = parseInt(document.getElementById("seatCount").value);
+
+    if(isNaN(count) || count<=0){
+        msg.innerHTML="❌ Enter valid seat count";
+        msg.className="msg error";
+        return;
+    }
+
+    if(count > trains[index].available){
+        msg.innerHTML="❌ Not enough seats available";
+        msg.className="msg error";
+        return;
+    }
+
+    trains[index].available -= count;
+    localStorage.setItem("trains", JSON.stringify(trains));
+
+    msg.innerHTML = "✅ "+count+" seats booked successfully!";
+    msg.className="msg success";
+
+    setTimeout(()=>{
+        window.location="payment.html";
+    },1500);
+}
+</script>
+
+</body>
+</html>

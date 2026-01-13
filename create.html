@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Account | Train System</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* 🚆 FULL BACKGROUND TRAIN IMAGE */
+    background:
+      linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+      url("https://img.etimg.com/thumb/width-640,height-480,imgsize-1063601,resizemode-75,msid-115732288/industry/transportation/railways/high-speed-trains-indian-railways-280-kmph-speed-aerodynamic-design-indias-next-high-speed-trains-are-coming-soon-beml-icf-ashwini-vaishnaw/indian-railways-speeding-into-future.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* ===== MIRROR REGISTER BOX ===== */
+.register-box{
+    width:360px;
+    padding:35px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+      0 25px 45px rgba(0,0,0,.6),
+      inset 0 0 25px rgba(255,255,255,.15);
+
+    border:1px solid rgba(255,255,255,.3);
+}
+
+.register-box h2{
+    text-align:center;
+    margin-bottom:22px;
+    color:#fff;
+    font-weight:600;
+}
+
+/* ===== INPUT ===== */
+.register-box input{
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    background:rgba(255,255,255,.9);
+    font-size:14px;
+}
+
+/* ===== BUTTON ===== */
+.register-box button{
+    width:100%;
+    padding:13px;
+    margin-top:15px;
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.register-box button:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 25px rgba(59,130,246,.6);
+}
+
+/* ===== TEXT / LINKS ===== */
+.register-box p{
+    text-align:center;
+    margin-top:15px;
+    font-size:14px;
+    color:#fff;
+}
+
+.register-box a{
+    color:#93c5fd;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ===== MESSAGE ===== */
+.msg{
+    margin-top:12px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+
+.error{color:#fecaca;}
+.success{color:#bbf7d0;}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+    <h2>🚆 Create Account</h2>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="register()">Create Account</button>
+
+    <div id="msg" class="msg"></div>
+
+    <p>Already have an account?
+        <a href="index.html">Login</a>
+    </p>
+</div>
+
+<script>
+function register(){
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let user = document.getElementById("username").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let confirm = document.getElementById("confirm").value.trim();
+    let msg = document.getElementById("msg");
+
+    if(name==="" || email==="" || user==="" || pass==="" || confirm===""){
+        msg.innerHTML = "❌ All fields are required";
+        msg.className = "msg error";
+        return;
+    }
+
+    if(pass.length < 5){
+        msg.innerHTML = "❌ Password must be at least 5 characters";
+        msg.className = "msg error";
+        return;
+    }
+
+    if(pass !== confirm){
+        msg.innerHTML = "❌ Passwords do not match";
+        msg.className = "msg error";
+        return;
+    }
+
+    // Frontend demo storage
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+
+    msg.innerHTML = "✅ Account Created Successfully!";
+    msg.className = "msg success";
+
+    setTimeout(()=>{
+        window.location = "index.html";
+    },1500);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+*{
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(to right,#141e30,#243b55);
+    margin: 0;
+    padding: 0;
+}
+
+.header{
+    background: #1f2937;
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h2{
+    margin: 0;
+}
+
+.logout{
+    background: #ef4444;
+    border: none;
+    padding: 8px 16px;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.container{
+    max-width: 900px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.card{
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.card h3{
+    margin-top: 0;
+    color: #243b55;
+}
+
+.card input{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.card button{
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.card button:hover{
+    background: #1d4ed8;
+}
+
+.msg{
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.table-card{
+    grid-column: span 2;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td{
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+table th{
+    background: #243b55;
+    color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h2>🚆 Train Admin Dashboard</h2>
+    <button class="logout" onclick="adminLogout()">Logout</button>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+    <!-- Add Train Card -->
+    <div class="card">
+        <h3>Add New Train</h3>
+        <input id="trainName" placeholder="Train Name">
+        <input id="seats" type="number" placeholder="Total Seats">
+        <button onclick="addTrain()">Add Train</button>
+        <div id="adminMsg" class="msg"></div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="card">
+        <h3>Admin Info</h3>
+        <p>✔ Manage Trains</p>
+        <p>✔ Seat Availability</p>
+        <p>✔ Secure Admin Login</p>
+        <p>✔ Real-Time Update</p>
+    </div>
+
+    <!-- Train Table -->
+    <div class="card table-card">
+        <h3>Train List</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Train Name</th>
+                    <th>Total Seats</th>
+                    <th>Available Seats</th>
+                </tr>
+            </thead>
+            <tbody id="trainTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+// 🔒 Security Check
+if(localStorage.getItem("adminLogin") !== "true"){
+    alert("Access Denied! Please login as Admin");
+    window.location = "admin-login.html";
+}
+
+// Train Data
+let trains = JSON.parse(localStorage.getItem("trains")) || [];
+
+function addTrain(){
+    let name = document.getElementById("trainName").value;
+    let seats = document.getElementById("seats").value;
+    let msg = document.getElementById("adminMsg");
+
+    if(name === "" || seats === ""){
+        msg.innerHTML = "❌ Please fill all fields";
+        msg.style.color = "red";
+        return;
+    }
+
+    trains.push({
+        name: name,
+        total: seats,
+        available: seats
+    });
+
+    localStorage.setItem("trains", JSON.stringify(trains));
+    msg.innerHTML = "✅ Train Added Successfully";
+    msg.style.color = "green";
+
+    document.getElementById("trainName").value = "";
+    document.getElementById("seats").value = "";
+
+    loadTrains();
+}
+
+function loadTrains(){
+    let table = document.getElementById("trainTable");
+    table.innerHTML = "";
+
+    trains.forEach((t, i) => {
+        table.innerHTML += `
+            <tr>
+                <td>${i+1}</td>
+                <td>${t.name}</td>
+                <td>${t.total}</td>
+                <td>${t.available}</td>
+            </tr>
+        `;
+    });
+}
+
+function adminLogout(){
+    localStorage.removeItem("adminLogin");
+    window.location = "admin-login.html";
+}
+
+loadTrains();
+</script>
+
+</body>
+</html>

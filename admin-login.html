@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login | Train System</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* 🚆 FULL BACKGROUND TRAIN IMAGE */
+    background:
+      linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+      url("https://res.klook.com/image/upload/fl_lossy.progressive,w_1200,h_630,c_fill,q_85/v1733148018/mobility/ttd/home-pages/nytih5gwbrhdj4nsortj.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* ===== MIRROR LOGIN BOX ===== */
+.login-box{
+    width:340px;
+    padding:35px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+      0 25px 45px rgba(0,0,0,.6),
+      inset 0 0 25px rgba(255,255,255,.15);
+
+    border:1px solid rgba(255,255,255,.3);
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#fff;
+    font-weight:600;
+}
+
+/* ===== INPUT ===== */
+.login-box input{
+    width:100%;
+    padding:13px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    background:rgba(255,255,255,.9);
+    font-size:14px;
+}
+
+/* ===== BUTTON ===== */
+.login-box button{
+    width:100%;
+    padding:13px;
+    margin-top:12px;
+    background:linear-gradient(90deg,#dc2626,#ef4444);
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.login-box button:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 25px rgba(239,68,68,.6);
+}
+
+
+
+/* ===== MESSAGE ===== */
+.msg{
+    margin-top:12px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+.home-btn{
+
+    top:25px;
+    left:25px;
+    padding:8px 18px;
+    border:none;
+    border-radius:30px;
+    background:rgba(255,255,255,0.25);
+    color:#fff;
+    cursor:pointer;
+    font-weight:600;
+    backdrop-filter: blur(10px);
+}
+.error{color:#fecaca;}
+.success{color:#bbf7d0;}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>🚆 Admin Login</h2>
+
+    <input id="adminUser" placeholder="Admin Username">
+    <input id="adminPass" type="password" placeholder="Admin Password">
+
+    <button onclick="adminLogin()">Login</button>
+ <button class="home-btn" onclick="goHome()">🏠 Home</button>
+
+    <div id="msg" class="msg"></div>
+   
+</div>
+<script>
+function adminLogin(){
+    let u = document.getElementById("adminUser").value.trim();
+    let p = document.getElementById("adminPass").value.trim();
+    let msg = document.getElementById("msg");
+
+    if(u==="" || p===""){
+        msg.innerHTML="❌ Please fill all fields";
+        msg.className="msg error";
+        return;
+    }
+
+    if(u === "admin" && p === "admin123"){
+        localStorage.setItem("adminLogin","true");
+        msg.innerHTML="✅ Admin Login Successful!";
+        msg.className="msg success";
+
+        setTimeout(()=>{
+            window.location="admin.html";
+        },1000);
+    }else{
+        msg.innerHTML="❌ Invalid Admin Credentials";
+        msg.className="msg error";
+    }
+}
+
+/* ✅ HOME BUTTON FUNCTION (OUTSIDE) */
+function goHome(){
+    localStorage.removeItem("adminLogin");
+    window.location = "index.html";
+}
+</script>
+
+</body>
+</html>

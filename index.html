@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | Train System</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+*{
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* 🔥 FULL BACKGROUND TRAIN IMAGE */
+    background:
+      linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+      url("https://detourodyssey.com/wp-content/uploads/2025/02/Principale.webp");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* ===== MIRROR LOGIN BOX ===== */
+.box{
+    width:340px;
+    padding:35px;
+    border-radius:18px;
+
+    /* glass / mirror effect */
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+      0 25px 45px rgba(0,0,0,.6),
+      inset 0 0 25px rgba(255,255,255,.15);
+
+    border:1px solid rgba(255,255,255,.3);
+}
+
+.box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#fff;
+    font-weight:600;
+}
+
+/* ===== INPUT ===== */
+input{
+    width:100%;
+    padding:13px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:8px;
+    background:rgba(255,255,255,.85);
+    font-size:14px;
+}
+
+/* ===== BUTTON ===== */
+button{
+    width:100%;
+    padding:13px;
+    margin-top:15px;
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 25px rgba(59,130,246,.6);
+}
+
+.footer{
+    position: fixed;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+
+    background: linear-gradient(90deg,#facc15,#22c55e,#3b82f6,#ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 15px rgba(255,255,255,0.25);
+}
+
+
+/* ===== LINKS ===== */
+.links{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+    color:#fff;
+}
+
+.links a{
+    text-decoration:none;
+    color:#93c5fd;
+    font-weight:600;
+}
+
+/* ===== MESSAGE ===== */
+.msg{
+    margin-top:12px;
+    text-align:center;
+    font-size:14px;
+    font-weight:600;
+}
+
+.error{color:#fecaca;}
+.success{color:#bbf7d0;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🚆 User Login</h2>
+
+    <input id="user" placeholder="Username">
+    <input id="pass" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div id="msg" class="msg"></div>
+
+    <div class="links">
+        <p>Admin? <a href="admin-login.html">Admin Login</a></p>
+        <p><a href="create.html">Create Account</a></p>
+    </div>
+</div>
+<footer class="footer">
+    &copy; 2026 Railway Booking System CREATE BY SATYANSHU SAXENA
+</footer>
+
+<script>
+function login(){
+    let u = document.getElementById("user").value.trim();
+    let p = document.getElementById("pass").value.trim();
+    let msg = document.getElementById("msg");
+
+    if(u==="" || p===""){
+        msg.innerHTML="❌ Please fill all fields";
+        msg.className="msg error";
+        return;
+    }
+
+    let savedUser = localStorage.getItem("username");
+    let savedPass = localStorage.getItem("password");
+
+    if(u === savedUser && p === savedPass){
+        localStorage.setItem("userLogin","true");
+        msg.innerHTML="✅ Login Successful!";
+        msg.className="msg success";
+
+        setTimeout(()=>{
+            window.location = "udashboard.html";
+        },1000);
+    }else{
+        msg.innerHTML="❌ Invalid Username or Password";
+        msg.className="msg error";
+    }
+}
+</script>
+
+</body>
+</html>  
